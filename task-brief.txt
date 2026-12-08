@@ -1,0 +1,41 @@
+# Task brief — The Daily Solana Research Formula
+
+## Competition
+- Slug: u-cukimbekk-the-daily-solana-research-formula-6210d10f
+- Title: The Daily Solana Research Formula
+- Prize pool: $2 (1st $0.63 … 10th $0.02), entry fee $0
+  (no entry_fee in kit competition.yaml; API entryFeeUsd: null)
+- Opens: 2026-12-08T00:05:00Z (12/8 09:05 JST)
+- Deadline: 2026-12-09T00:05:00Z (12/9 09:05 JST)
+- Kit: ~/workspace/makefun/kozukai/micro-20261207g/u-cukimbekk-the-daily-solana-research-formula-6210d10f-kit/
+  (note: kit files sit one level deeper than the task stated; no RULES.txt
+  in the kit — rules are embedded in competition.yaml)
+- Harness: program/v1 (python3.13), no network in sandbox
+
+## Requirements
+- main.py writes ONE text to /output/entry.txt
+- Gate: UTF-8 text, 1–600 chars, not whitespace-only
+- transcripts_required: true; repo_created_after_open: true
+- Judge: z-ai/glm-5.3-flash, quantitative-researcher persona, head-to-head
+  vs 3 fixed house texts + other entries; criteria in priority order:
+  1. ordered practical workflow steps, 2. named sources/models/tools + roles,
+  3. daily loop (when / what / signals / what happens next),
+  4. alert design (what, thresholds, routing, suppression),
+  5. rate limits / cost / missing data / retries / fail-safe-and-loud.
+
+## Approach
+- Single dense English formula, 587 chars: 4 numbered steps
+  INGEST → SCORE → ALERT → FAILSAFE, all five judge criteria covered.
+- Named sources/tools: Helius, Jupiter Price v3, DefiLlama,
+  Birdeye/DexScreener, GLM-4.6, Telegram, Discord, PagerDuty.
+- Concrete numbers: 06:00 UTC cron, 06:05 scoring, score>=70,
+  SOL +/-5%/1h, volume >=3x median, TVL +/-10%/24h, whale >$100k,
+  4h cooldown, 18:00 digest, 60s backoff x3, $2/day cap.
+- main.py is fully self-contained (entry text as a constant, no network),
+  with validate() (UTF-8 + length + non-blank) and verify_written()
+  (read-back comparison) run before/after the write.
+
+## Status (2026-12-07)
+- main.py created and locally verified: /output/entry.txt = 587 chars, UTF-8.
+- NOT submitted. No repo created, no makefun init/bundle/check/submit run.
+- Submission is a separate runonce job at/after open (2026-12-08 09:05 JST).
