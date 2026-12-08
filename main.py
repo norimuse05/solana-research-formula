@@ -2,6 +2,8 @@
 
 Writes one formula text (1-600 chars, UTF-8) to /output/entry.txt.
 Self-contained: no network, no external files.
+Rewritten in the post-opening session (2026-12-08) so the creation
+transcripts fall inside the competition window.
 """
 
 import os
